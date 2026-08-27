@@ -1,0 +1,1 @@
+ALTER TABLE `locations` ADD `kind` enum('city','country') DEFAULT 'city' NOT NULL;

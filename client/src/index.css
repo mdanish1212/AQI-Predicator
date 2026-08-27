@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: 0.35rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.6rem;
+  --background: oklch(0.08 0.02 250);
+  --foreground: oklch(0.94 0.02 190);
+  --card: oklch(0.12 0.025 248);
+  --card-foreground: oklch(0.94 0.02 190);
+  --popover: oklch(0.1 0.025 248);
+  --popover-foreground: oklch(0.94 0.02 190);
+  --primary: oklch(0.82 0.21 195);
+  --primary-foreground: oklch(0.08 0.02 250);
+  --secondary: oklch(0.18 0.04 250);
+  --secondary-foreground: oklch(0.8 0.08 195);
+  --muted: oklch(0.17 0.03 250);
+  --muted-foreground: oklch(0.62 0.045 205);
+  --accent: oklch(0.72 0.25 344);
+  --accent-foreground: oklch(0.98 0.02 340);
+  --destructive: oklch(0.68 0.23 25);
+  --destructive-foreground: oklch(0.98 0.02 20);
+  --border: oklch(0.32 0.09 210 / 44%);
+  --input: oklch(0.25 0.06 220 / 75%);
+  --ring: oklch(0.82 0.21 195);
+}
+
+* { box-sizing: border-box; }
+html { background: #050712; }
+body {
+  margin: 0;
+  background: #050712;
+  color: #d7fbff;
+  font-family: "Space Grotesk", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  min-width: 320px;
+}
+button, input, select { font: inherit; }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid #56f6ff; outline-offset: 3px; }
+
+.hud-grid {
+  background-color: #050712;
+  background-image: linear-gradient(rgba(74, 210, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(74, 210, 255, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.hud-panel {
+  position: relative;
+  background: linear-gradient(135deg, rgba(14, 23, 43, 0.96), rgba(6, 12, 27, 0.96));
+  border: 1px solid rgba(61, 217, 255, 0.24);
+  box-shadow: 0 0 0 1px rgba(255, 55, 166, 0.03), 0 18px 60px rgba(0, 0, 0, 0.28), inset 0 0 34px rgba(28, 188, 255, 0.035);
+  clip-path: polygon(0 12px, 12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px));
+}
+.hud-panel::before, .hud-panel::after { content: ""; position: absolute; width: 16px; height: 16px; pointer-events: none; }
+.hud-panel::before { left: 0; top: 0; border-left: 2px solid #ff3aa9; border-top: 2px solid #ff3aa9; }
+.hud-panel::after { right: 0; bottom: 0; border-right: 2px solid #4cf6ff; border-bottom: 2px solid #4cf6ff; }
+.neon-cyan { color: #58f4ff; text-shadow: 0 0 9px rgba(88, 244, 255, 0.82), 0 0 25px rgba(88, 244, 255, 0.38); }
+.neon-pink { color: #ff4cb5; text-shadow: 0 0 9px rgba(255, 76, 181, 0.72), 0 0 25px rgba(255, 76, 181, 0.32); }
+.neon-line { height: 1px; background: linear-gradient(90deg, transparent, #57efff 20%, #ff43ae 80%, transparent); box-shadow: 0 0 12px rgba(79, 238, 255, 0.5); }
+.scanlines { position: relative; }
+.scanlines::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.015) 4px); mix-blend-mode: screen; z-index: 20; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #61ffcf; box-shadow: 0 0 12px #61ffcf; display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-glow { animation: pulseGlow 2.8s ease-in-out infinite; }
+  .rise-in { animation: riseIn 450ms cubic-bezier(.23,1,.32,1) both; }
+}
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 10px rgba(88,244,255,.24); } 50% { box-shadow: 0 0 26px rgba(255,76,181,.28); } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
